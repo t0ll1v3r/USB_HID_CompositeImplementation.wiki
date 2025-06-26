@@ -65,7 +65,7 @@ The composite device is divided into three USB HID sub-devices:
 ## Software Modules
 
 - **[Keypad Module](Keypad%20Module) (`keypad.c/h`)**: Handles keypad scanning, key state tracking, and USB reporting.
-- **[Joystick Module](Joystick%20Module) (`joystick.c/h`)**: Manages reading discrete slider inputs, converting positions to joystick axes, and preparing USB HID reports.
+- **[Joystick Module](Joystick%20Module) (`joystick.c/h`)**: Reads discrete slider inputs, converts positions to joystick axes, and sends USB reports.
 - **[LED Module](LED%20Module) (`led.c/h`)**: Controls LED states, sequences, and activity indicators.
 
 ---
