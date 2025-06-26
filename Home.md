@@ -99,8 +99,10 @@ For development, issue tracking, and feature requests, please refer to the proje
 
 ## Additional Resources
 
-- [Microchip ASF Documentation](https://www.microchip.com/support/)
-- HID Device Class Specifications
+- [Microchip Studio Forums](https://forum.microchip.com/s/?&page=1&offset=0&filters=false&selectedlist=section1&followingtopics=false&myforums=false&myactivity=false)
+- [HID Specifications and Tools](https://www.usb.org/hid)
+- [HID Usage Tables for USB](https://usb.org/sites/default/files/hut1_6.pdf)
+- [Device Class Definitions for HIDs](https://www.usb.org/sites/default/files/hid1_11.pdf)
 
 ---
 
