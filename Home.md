@@ -52,7 +52,7 @@ The composite device is divided into three USB HID sub-devices:
 - Defined in `udi_hid_joystick.c` and `udi_hid_joystick.h`.
 - Reports joystick position via discrete button indexing and HID joystick descriptors.
 
-#### 3. LED Control Interface
+#### 3. [LED Control Interface](LED%20Control%20Interface)
 - Defined in `udi_hid_led.c` and `udi_hid_led.h`.
 - Allows host-to-device LED control via HID output reports.
 
@@ -64,9 +64,9 @@ The composite device is divided into three USB HID sub-devices:
 
 ## Software Modules
 
-- **Keypad Module (`keypad.c/h`)**: Handles keypad scanning, key state tracking, and USB reporting.
-- **Joystick Module (`joystick.c/h`)**: Manages reading discrete slider inputs, converting positions to joystick axes, and preparing USB HID reports.
-- **LED Module (`led.c/h`)**: Controls LED states, sequences, and activity indicators.
+- **[Keypad Module](Keypad%20Module) (`keypad.c/h`)**: Handles keypad scanning, key state tracking, and USB reporting.
+- **[Joystick Module](Joystick%20Module) (`joystick.c/h`)**: Manages reading discrete slider inputs, converting positions to joystick axes, and preparing USB HID reports.
+- **[LED Module](LED%20Module) (`led.c/h`)**: Controls LED states, sequences, and activity indicators.
 
 ---
 
