@@ -107,10 +107,3 @@ It is included in composite descriptor macros:
 - `led.c/h`: Optionally reflects joystick state via LED indicators in test mode.
 
 ---
-
-## See Also
-
-- [Keyboard Interface](Keyboard%20Interface)
-- [Joystick Module](Joystick%20Module)
-- [LED Control Interface](LED%20Control%20Interface)
-
