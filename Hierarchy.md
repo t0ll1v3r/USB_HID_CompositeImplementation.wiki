@@ -19,7 +19,7 @@ EVi FrontPanel Firmware
 │       └── Startup & Idle Sequences
 │
 ├── USB HID Interfaces
-│   ├── Keyboard Interface (udi_hid_kbd.c/h) [See: Keyboard Interface]
+│   ├── Keyboard Interface (udi_hid_kbd.c/h) [See: [Keyboard Interface](Keyboard%20Interface)]
 │   ├── Joystick Interface (udi_hid_joystick.c/h) [See: Joystick Interface]
 │   └── LED Interface (udi_hid_led.c/h) [See: LED Interface]
 │
