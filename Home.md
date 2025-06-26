@@ -21,10 +21,9 @@ Welcome to the documentation wiki for the **EVi Front Panel Firmware**, built fo
 
 ---
 
-## 📖 Wiki Sections
+## Wiki Sections
 
-- [[Installation Guide]] — Build and flash the firmware, set up dependencies
-- [[Firmware Architecture]] — Module breakdown and execution flow
+- [Firmware Architecture](Hierarchy) — Module breakdown and execution flow
 - [[Host GUI Interface]] — Python GUI usage, expected I/O behavior
 - [[HID Report Format]] — IN/OUT report structure and bit definitions
 - [[Test Modes and Startup Sequences]] — Built-in diagnostic behavior
