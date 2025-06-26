@@ -78,7 +78,7 @@ uint8_t keypad_getCode(void);  // returns last detected HID key code
 - In test mode (enabled via hardware switches), key presses directly toggle corresponding front-panel LEDs.
 
 ```C
-void keypad_report(void)
+void keypad_report(void);
 ```
 
 ---
