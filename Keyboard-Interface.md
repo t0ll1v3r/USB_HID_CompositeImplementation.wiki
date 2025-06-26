@@ -1,6 +1,6 @@
 # Keyboard Interface
 
-The **Keyboard Interface** is one of the three USB HID sub-devices in the EVi FrontPanel composite firmware. It is responsible for exposing key press events to the host PC using the standard HID Keyboard protocol, while the **Keypad Module** handles physical matrix scanning. The Keyboard Interface’s responsibility is to take keypress information (basically just from the keypad) and package it into USB HID-compliant reports.
+The **Keyboard Interface** is one of the three USB HID sub-devices in the EVi FrontPanel composite firmware. It is responsible for exposing key press events to the host PC using the standard HID Keyboard protocol, while the **Keypad Module** handles physical matrix scanning. The Keyboard Interface’s responsibility is to take keypress information from the keypad and package it into USB HID-compliant reports.
 
 ---
 
