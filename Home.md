@@ -45,21 +45,17 @@ The firmware initializes hardware interfaces and USB configurations at startup, 
 
 The composite device is divided into three USB HID sub-devices:
 
-#### 1. [Keyboard Interface](Keyboard%20Interface)
+#### - [Keyboard Interface](Keyboard%20Interface)
 - Defined in `udi_hid_kbd.c` and `udi_hid_kbd.h`.
 - Reports keypad input as standard HID keyboard events.
 
-#### 2. [Joystick Interface](Joystick%20Interface)
+#### - [Joystick Interface](Joystick%20Interface)
 - Defined in `udi_hid_joystick.c` and `udi_hid_joystick.h`.
 - Reports joystick position via discrete button indexing and HID joystick descriptors.
 
-#### 3. [LED Control Interface](LED%20Control%20Interface)
+#### - [LED Control Interface](LED%20Control%20Interface)
 - Defined in `udi_hid_led.c` and `udi_hid_led.h`.
 - Allows host-to-device LED control via HID output reports.
-
-### UI and Activity Management
-- **[UI Module](UI%20Module) (`ui.c/h`)**: central controller for all other modules
-- Processes user interactions with keypad/keyboard, LED states, and automated sequences (idle/startup behaviors).
 
 ---
 
@@ -68,6 +64,7 @@ The composite device is divided into three USB HID sub-devices:
 - **[Keypad Module](Keypad%20Module) (`keypad.c/h`)**: Handles keypad scanning, key state tracking, and USB reporting.
 - **[Joystick Module](Joystick%20Module) (`joystick.c/h`)**: Reads discrete slider inputs, converts positions to joystick axes, and sends USB reports.
 - **[LED Module](LED%20Module) (`led.c/h`)**: Controls LED states, sequences, and activity indicators.
+- **[UI Module](UI%20Module) (`ui.c/h`)**: central controller for all other modules
 
 ---
 
