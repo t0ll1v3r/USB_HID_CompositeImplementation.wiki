@@ -18,15 +18,15 @@ The EVi FrontPanel is a custom USB Human Interface Device (HID) solution develop
 
 ## Hardware Components
 
-### Microcontroller
+#### Microcontroller
 - **Model**: Microchip ATxmega256A3U
 - **USB Configuration**: HID Composite Device
 
-### Input Devices
-- **Keypad**: 4x5 matrix providing button inputs.
-- **Joystick Sliders**: 12 discrete inputs each for vertical and horizontal sliders, enabling intuitive joystick control.
+#### Input Devices
+- **Keypad Keys:** 1 power button, 4 function keys, 5 control keys
+- **Joystick Sliders**: 1 vertical & 1 horizontal slider
 
-### Output Devices
+#### Output Devices
 - **LED Indicators**: Eight front-panel LEDs and one status LED controlled via USB.
 
 ---
@@ -39,6 +39,7 @@ The firmware initializes hardware interfaces and USB configurations at startup, 
 
 - `main.c` and `main.h` manage the entry point and USB device lifecycle.
 - `io.c` and `io.h` handle GPIO initialization and configuration.
+- `conf_usb.h` defines composite (and sub-device) USB descriptors.
 
 ### USB HID Interfaces
 
@@ -57,8 +58,8 @@ The composite device is divided into three USB HID sub-devices:
 - Allows host-to-device LED control via HID output reports.
 
 ### UI and Activity Management
-- Managed by `ui.c` and `ui.h`.
-- Processes user interactions, LED states, and automated sequences (idle/startup behaviors).
+- **[UI Module](UI%20Module) (`ui.c/h`)**: central controller for all other modules
+- Processes user interactions with keypad/keyboard, LED states, and automated sequences (idle/startup behaviors).
 
 ---
 
