@@ -19,7 +19,7 @@ The Joystick Module handles hardware interactions with the physical joystick sli
 
 ## Slider Hardware Layout
 
-The joystick consists of two slider arrays (vertical and horizontal), each with 12 discrete inputs arranged similarly to piano keys:
+The joystick consists of two slider arrays (vertical and horizontal), each with 12 discrete inputs:
 
 ```
 Slider Layout (12 discrete positions each)
@@ -50,7 +50,7 @@ uint16_t jstk_readVertRaw(void);
 uint16_t jstk_readHoriRaw(void);
 ```
 
-- Each scan processes raw hardware inputs and converts them to an active button index using the following function:
+- Each scan processes raw hardware inputs and converts them to an active button index:
 
 ```c
 int8_t jstk_scan(uint16_t slider_bits);
@@ -58,7 +58,7 @@ int8_t jstk_scan(uint16_t slider_bits);
 
 ### Position and Axis Conversion
 
-- Converts discrete button indices into continuous HID-compatible joystick axis values (range 0-255, centered at 128):
+- Converts discrete button indices into HID-compatible joystick axis values (range 0-255, centered at 128):
 
 ```c
 int8_t jstk_readVertIndex(void);
@@ -66,11 +66,11 @@ int8_t jstk_readHoriIndex(void);
 uint8_t jstk_idxToAxis(int8_t idx);
 ```
 
-- Uses a predefined lookup table (`jstk_idx2axis`) for efficient conversion.
+- Uses a predefined lookup table (`jstk_idx2axis`).
 
 ### Joystick Mask Generation
 
-- Generates an LED mask indicating the current joystick position, useful for test-mode diagnostics:
+- Generates an LED mask indicating the current joystick position:
 
 ```c
 uint8_t jstk_ledMask(int8_t idx);
@@ -88,7 +88,7 @@ void jstk_usbTask(void);
 
 ### Slider State Mapping
 
-- Provides a comprehensive map of active slider positions for both axes, packaged into a single 24-bit integer (vertical in bits 0-11, horizontal in bits 12-23):
+- Provides a map of active slider positions for both axes, packaged into a single 24-bit integer (vertical in bits 0-11, horizontal in bits 12-23):
 
 ```c
 uint32_t jstk_getMap(void);
@@ -98,16 +98,8 @@ uint32_t jstk_getMap(void);
 
 ## Integration with Joystick Interface
 
-The Joystick Module provides processed slider position data and active button maps directly to the Joystick Interface (`udi_hid_joystick.c/h`), facilitating USB HID joystick event reporting.
+The Joystick Module provides processed slider position data and active button maps directly to the Joystick Interface (`udi_hid_joystick.c/h`).
 
 ---
 
-## Further Details
-
-- **Test Mode**: Supports direct LED indication of joystick positions for diagnostic and testing purposes.
-- **Discrete-to-Continuous Conversion**: Efficiently translates discrete slider inputs into continuous HID joystick values, ensuring accurate user control.
-
----
-
-Return to [Firmware Hierarchy] for additional firmware details.
-
+[Home](Home)
