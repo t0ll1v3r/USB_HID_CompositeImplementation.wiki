@@ -84,7 +84,9 @@ It is included in the composite descriptor macros as:
 ## Dependencies
 
 - `main.c`: Enables/disables interface based on USB events.
-- `ui.c`: Manages the higher-level processing that includes keypad polling and USB reporting.
+- `io.c/h`: Initialize GPIO for keypad inputs.
+- `ui.c`: High level controller.
+- `led.c/h`: In test mode, keypad presses toggle LEDs.
 
 ---
 
