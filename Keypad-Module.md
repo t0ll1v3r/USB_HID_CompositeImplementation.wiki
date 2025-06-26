@@ -24,9 +24,9 @@ The keypad is organized as a 4x5 matrix:
 ```
 Keypad Matrix (Columns x Rows)
 
-    COL0   COL1   COL2   COL3   COL4
-ROW0 NULL   ENTER  DISP     -      -
-ROW1 CLEAR CANCEL    -      -      -
+     COL0   COL1   COL2   COL3   COL4
+ROW0  NULL  ENTER  DISP     -      -
+ROW1 CLEAR  CANCEL   -      -      -
 ROW2   -      -      -     F1     F2
 ROW3   -      -      -     F3     F4
 ```
