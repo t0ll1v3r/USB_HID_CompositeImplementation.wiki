@@ -48,7 +48,7 @@ The composite device is divided into three USB HID sub-devices:
 - Defined in `udi_hid_kbd.c` and `udi_hid_kbd.h`.
 - Reports keypad input as standard HID keyboard events.
 
-#### 2. Joystick Interface
+#### 2. [Joystick Interface](Joystick%20Interface)
 - Defined in `udi_hid_joystick.c` and `udi_hid_joystick.h`.
 - Reports joystick position via discrete button indexing and HID joystick descriptors.
 
