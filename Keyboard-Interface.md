@@ -88,9 +88,3 @@ It is included in the composite descriptor macros as:
 
 ---
 
-## See Also
-
-- [Keypad Module]
-- [Joystick Interface]
-- [LED Interface]
-
