@@ -103,6 +103,8 @@ For development, issue tracking, and feature requests, please refer to the proje
 - [HID Specifications and Tools](https://www.usb.org/hid)
 - [HID Usage Tables for USB](https://usb.org/sites/default/files/hut1_6.pdf)
 - [Device Class Definitions for HIDs](https://www.usb.org/sites/default/files/hid1_11.pdf)
+- [USB Composite Device Overview](https://ww1.microchip.com/downloads/en/Appnotes/doc8445.pdf)
+- [USB HID Generic Device Overview](https://ww1.microchip.com/downloads/en/appnotes/doc8499.pdf)
 
 ---
 
