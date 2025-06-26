@@ -53,9 +53,9 @@ These values are updated and sent whenever a change in slider position is detect
 
 The main joystick logic is executed in the following functions:
 
-- ``: Builds and sends HID reports if slider positions change.
-- ``** and **``: Identify active slider positions.
-- ``: Converts discrete slider positions to continuous HID axis values.
+- `jstk_usbTask`: Builds and sends HID reports if slider positions change.
+- `jstk_readVertIndex` and `jstk_readHoriIndex`: Identify active slider positions.
+- `jstk_idxToAxis`: Converts discrete slider positions to continuous HID axis values.
 
 ### Function Prototypes
 
