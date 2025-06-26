@@ -16,9 +16,8 @@ The **Joystick Interface** is one of three USB HID sub-devices in the EVi FrontP
 
 - `udi_hid_joystick.c`
 - `udi_hid_joystick.h`
-- `joystick.c`
-- `joystick.h`
 - `conf_usb.h`
+- `joystick.c/h`
 
 ---
 
