@@ -110,6 +110,7 @@ It is included in composite descriptor macros:
 
 ## See Also
 
-- [Keyboard Interface](Keyboard_Interface)
-- [LED Control Interface]
+- [Keyboard Interface](Keyboard%20Interface)
+- [Joystick Module](Joystick%20Module)
+- [LED Control Interface](LED%20Control%20Interface)
 
