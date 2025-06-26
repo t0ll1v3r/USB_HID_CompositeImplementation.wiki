@@ -102,9 +102,9 @@ It is included in composite descriptor macros:
 
 ## Dependencies
 
+- `main.c`: Enables/disables interface based on USB events.
 - `io.c/h`: Initialize GPIO for slider inputs.
 - `ui.c`: Manages joystick input reporting to the GUI.
-- `led.c/h`: Optionally reflects joystick state via LED indicators in test mode.
 
 ---
 
