@@ -35,7 +35,7 @@ The EVi FrontPanel is a custom USB Human Interface Device (HID) solution develop
 
 ### Initialization and Setup
 
-The firmware initializes hardware interfaces and USB configurations at startup, including clock setup, interrupt initialization, and GPIO configurations. Visit the [Hierarchy](Hierarchy) page for a high level overview of the project firmware.
+The firmware initializes hardware interfaces and USB configurations at startup, including clock setup, interrupt initialization, and GPIO configurations.
 
 - `main.c` and `main.h` manage the entry point and USB device lifecycle.
 - `io.c` and `io.h` handle GPIO initialization and configuration.
@@ -44,7 +44,7 @@ The firmware initializes hardware interfaces and USB configurations at startup, 
 
 The composite device is divided into three USB HID sub-devices:
 
-#### 1. Keyboard Interface
+#### 1. [Keyboard Interface](Keyboard_Interface)
 - Defined in `udi_hid_kbd.c` and `udi_hid_kbd.h`.
 - Reports keypad input as standard HID keyboard events.
 
