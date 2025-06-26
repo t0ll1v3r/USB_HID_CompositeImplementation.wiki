@@ -93,11 +93,4 @@ uint16_t led_getMap(void);
 
 ---
 
-## Dependencies
-
-- `io.c/h`: GPIO initialization and configuration.
-- `ui.c/h`: Manages high-level LED activities and sequences.
-
----
-
 [Home](Home)
