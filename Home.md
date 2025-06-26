@@ -44,7 +44,7 @@ The firmware initializes hardware interfaces and USB configurations at startup, 
 
 The composite device is divided into three USB HID sub-devices:
 
-#### 1. [Keyboard Interface](Keyboard Interface)
+#### 1. [Keyboard Interface](Keyboard%20Interface)
 - Defined in `udi_hid_kbd.c` and `udi_hid_kbd.h`.
 - Reports keypad input as standard HID keyboard events.
 
