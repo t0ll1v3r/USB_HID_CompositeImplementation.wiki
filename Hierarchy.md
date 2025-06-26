@@ -11,10 +11,10 @@ The firmware for the EVi FrontPanel project is organized into clearly defined mo
 ```
 EVi FrontPanel Firmware
 ├── Main Application
-│   ├── Initialization (main.c/h, io.c/h)
-│   ├── USB Management (conf_usb.h)
-│   └── UI & Activity Management (ui.c/h)
-│       ├── GUI Processing
+│   ├── Initialization (main.c/h, io.c/h) [For io.c/h, see: GPIO Overview]
+│   ├── USB Management (conf_usb.h) [See: USB Stack Overview]
+│   └── UI & Activity Management (ui.c/h) [See: UI Processes]
+│       ├── GUI Processing [See: GUI Interface]
 │       ├── Status & Activity Indicators
 │       └── Startup & Idle Sequences
 │
