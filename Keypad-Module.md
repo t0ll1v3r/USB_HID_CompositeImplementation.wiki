@@ -48,7 +48,7 @@ ROW3   -      -      -     F3     F4
 
 ### Initialization
 
-- Initializes hardware I/O ports, configures keypad matrix columns and rows, and sets default key states:
+- Initializes hardware I/O ports, configures keypad matrix columns and rows, and sets default key states.
 
 ```c
 void keypad_init(void);
@@ -56,7 +56,7 @@ void keypad_init(void);
 
 ### Scanning Logic
 
-- Periodically scans keypad matrix to detect active key presses:
+- Periodically scans keypad matrix to detect active key presses.
 
 ```c
 void keypad_poll(void);
@@ -72,12 +72,13 @@ uint8_t keypad_getState(void); // returns press/release state
 uint8_t keypad_getCode(void);  // returns last detected HID key code
 ```
 
-### HID Key Mapping
+### Key Reporting
 
-- Maintains a map of active key presses:
+- Passes key presses/releases & generates USB HID keyboard events.
+- In test mode (enabled via hardware switches), key presses directly toggle corresponding front-panel LEDs.
 
-```c
-uint16_t kbd_getMap(void); // returns bit mask of active keys
+```C
+void keypad_report(void)
 ```
 
 ---
