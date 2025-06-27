@@ -91,12 +91,6 @@ Test modes are provided:
 
 ---
 
-## Development and Contribution
-
-For development, issue tracking, and feature requests, please refer to the project repository. Contributors should follow provided coding standards and document changes thoroughly.
-
----
-
 ## Additional Resources
 
 - [Microchip Studio Forums](https://forum.microchip.com/s/?&page=1&offset=0&filters=false&selectedlist=section1&followingtopics=false&myforums=false&myactivity=false)
