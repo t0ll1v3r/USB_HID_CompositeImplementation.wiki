@@ -17,14 +17,6 @@ The UI Module ties together keypad, joystick, LED behavior, and system activity 
 
 ## Functional Description
 
-### Initialization
-
-```c
-void io_ui_process(void);
-```
-
-Initializes all I/O subsystems via `io_init()`.
-
 ### GUI Report Generation
 
 ```c
@@ -71,7 +63,7 @@ Processes host-issued LED commands.
 void status_ui_process(void);
 ```
 
-Controls the Status LED seperately from the standard LED array.
+Controls the status LED seperately from the standard LED array.
 
 ### Startup and Idle Sequences
 
@@ -80,8 +72,7 @@ void startup_ui_process(void);
 void idle_ui_process(void);
 ```
 
-- `startup_ui_process()` triggers the boot-time LED animation.
-- `idle_ui_process()` advances the idle sequence if active.
+`startup_ui_process()` triggers the boot-time LED animation, `idle_ui_process()` advances the idle sequence if active.
 
 ### Activity Monitoring
 
@@ -91,7 +82,7 @@ void activityReset(void);
 bool activityCheck(void);
 ```
 
-Used internally and by other modules to track whether user interaction has occurred, controlling when to start or stop idle animations.
+Used to track whether user interaction has occurred, controlling when to start or stop idle animations.
 
 ---
 
@@ -100,9 +91,9 @@ Used internally and by other modules to track whether user interaction has occur
 The UI Module coordinates between all major modules:
 
 - Calls `keypad_poll()` and `keypad_report()` for keyboard input
-- Calls `jstk_usbTask()` or LED mirroring logic for joystick handling
+- Calls `jstk_usbTask()` or performs LED mirroring logic if in test mode
 - Controls LED output via `led_setState()` and friends
-- Communicates with USB host via `udi_hid_led_send_report_in()`
+- Communicates with USB host directly via `udi_hid_led_send_report_in()`
 
 ---
 
@@ -112,7 +103,9 @@ The UI Module coordinates between all major modules:
 - `keypad.c/h`: Provides key press data
 - `joystick.c/h`: Provides slider state and HID axis data
 - `led.c/h`: Controls LED state and sequences
-- `conf_usb.h`: For USB interface constants and hooks
+- `conf_usb.h`: Provides USB configuration definitions to define HID endpoints and report structures.
+- `udi_hid_led.c/h`: Used to send 7-byte HID IN reports containing the various UI state bitmaps from device to host for GUI visualization.
+> *`conf_usb.h` and `udi_hid_led.c/h` are included because the UI module calls `udi_hid_led_send_report_in(uint8_t *data)` to send UI state reports. This function is defined in `udi_hid_led.c`, which depends on values from `conf_usb.h`*
 
 ---
 
