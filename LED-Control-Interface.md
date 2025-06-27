@@ -94,14 +94,14 @@ Included in the composite descriptor macros:
 
 ## Dependencies
 
-- `main.c`: Enables/disables interface based on USB events.
-- `io.c/h`: Configures GPIO pins for LEDs.
-- `ui.c/h`: Provides higher-level control and processing of LED state changes.
-- `led.c/h`: LED state management, including setting, toggling, and retrieving LED bitmaps.
-- `joystick.c/h`: Contributes joystick bitmap state for inclusion in the composite IN report.
-- `keypad.c/h`: Contributes keypad bitmap state for inclusion in the composite IN report.
-- `conf_usb.h`: Declares USB descriptor configuration and links the HID LED interface to the composite device.
-- `udi_hid_led.c/h`: Provides the low-level implementation of the USB HID LED functionality and handles HID report transfers.
+- [`main.c`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/main.c) & [`main.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/main.h): Enables/disables interface based on USB events.
+- [`io.c`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/io.c) & [`io.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/io.h): Configures GPIO pins for LEDs.
+- [`ui.c`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/ui.c) & [`ui.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/ui.h): Provides higher-level control and processing of LED state changes.
+- [`led.c`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/led.c) & [`led.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/led.h): LED state management, including setting, toggling, and retrieving LED bitmaps.
+- [`joystick.c`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/joystick.c) & [`joystick.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/joystick.h): Contributes joystick bitmap state for inclusion in the composite IN report.
+- [`keypad.c`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/keypad.c) & [`keypad.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/keypad.h): Contributes keypad bitmap state for inclusion in the composite IN report.
+- [`conf_usb.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/config/conf_usb.h): Declares USB descriptor configuration and links the HID LED interface to the composite device.
+- [`udi_hid_led.c`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/ASF/common/services/usb/class/hid/device/joystick/udi_hid_led.c) & [`udi_hid_led.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/ASF/common/services/usb/class/hid/device/joystick/udi_hid_led.h): Provides the low-level implementation of the USB HID LED functionality and handles HID report transfers.
 
 ---
 
