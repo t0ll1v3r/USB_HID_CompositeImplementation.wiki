@@ -1,4 +1,4 @@
-This page details the **LED Module** (`led.c/h`) within the EVi FrontPanel firmware, outlining its responsibilities, hardware interactions, and internal logic.
+This page details the **LED Module** within the EVi FrontPanel firmware, outlining its responsibilities, hardware interactions, and internal logic.
 
 ---
 
@@ -10,8 +10,8 @@ The LED Module directly manages hardware interactions for front-panel LEDs. It p
 
 ## Files
 
-- **Implementation**: `led.c`
-- **Header**: `led.h`
+- **Implementation**: [`led.c`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/led.c)
+- **Header**: [`led.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/led.h)
 
 ---
 
@@ -90,7 +90,7 @@ uint16_t led_getMap(void);
 
 ## Integration with LED Control Interface
 
-The LED module directly controls and maintains a bitmap of the 9 front panel LEDs (8 regular + 1 status). Many of the LED control functions are publicly available and utilized by other files (such as `ui.c/h`). The module also performs the startup sequence and manages the idle LED animation.
+The LED module directly controls and maintains a bitmap of the 9 front panel LEDs (8 regular + 1 status). Many of the LED control functions are publicly available and utilized by other files (such as [`ui.c`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/ui.c)). The module also performs the startup sequence and manages the idle LED animation.
 
 ---
 
