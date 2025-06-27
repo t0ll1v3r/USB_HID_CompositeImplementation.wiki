@@ -1,4 +1,4 @@
-This page details the Joystick Module within the EVi FrontPanel firmware, describing its hardware interactions, internal logic, and integration with the USB Joystick Interface.
+This page details the **Joystick Module** (`joystick.c/h`) within the EVi FrontPanel firmware, describing its hardware interactions, internal logic, and integration with the USB Joystick Interface.
 
 ---
 
@@ -86,7 +86,7 @@ uint32_t jstk_getMap(void);
 
 ## Integration with Joystick Interface
 
-The Joystick Module provides processed axis values and slider state maps to the Joystick Interface (`udi_hid_joystick.c/h`) by calling `udi_hid_joystick_send_report_in()`.
+The Joystick Module provides processed axis values to the Joystick Interface (`udi_hid_joystick.c/h`) by calling `udi_hid_joystick_send_report_in()`.
 
 ---
 
