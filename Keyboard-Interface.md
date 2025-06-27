@@ -51,7 +51,7 @@ These functions are called by the `keypad_report()` function in the Keypad Modul
 
 ### USB Descriptor Configuration
 
-The keyboard interface is declared in `conf_usb.h` as part of the composite configuration:
+The keyboard interface is declared in [`conf_usb.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/config/conf_usb.h) as part of the composite configuration:
 
 ```c
 #define UDI_HID_KBD_ENABLE_EXT() main_kbd_enable()
@@ -74,13 +74,13 @@ It is included in the composite descriptor macros:
 
 ## Dependencies
 
-- `main.c`: Enables/disables interface based on USB events.
-- `io.c/h`: Initialize GPIO for keypad inputs.
-- `ui.c`: Coordinates keyboard interface logic, including keypad polling and USB reporting.
-- `led.c/h`: In test mode, keypad buttons toggle their corresponding LEDs.
-- `keypad.c/h`: Responsible for scanning the physical keypad and generating HID keycodes
-- `conf_usb.h`: Declares USB descriptor configuration and links the HID keyboard to the composite device.
-- `udi_hid_kbd.c/h`: Provides the low-level implementation of the USB HID keyboard functionality.
+- [`main.c`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/main.c) & [`main.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/main.h): Enables/disables interface based on USB events.
+- [`io.c`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/io.c) & [`io.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/io.h): Initialize GPIO for keypad inputs.
+- [`ui.c`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/ui.c) & [`ui.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/ui.h): Coordinates keyboard interface logic, including keypad polling and USB reporting.
+- [`led.c`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/led.c) & [`led.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/led.h): In test mode, keypad buttons toggle their corresponding LEDs.
+- [`keypad.c`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/keypad.c) & [`keypad.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/keypad.h): Responsible for scanning the physical keypad and generating HID keycodes
+- [`conf_usb.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/config/conf_usb.h): Declares USB descriptor configuration and links the HID keyboard to the composite device.
+- [`udi_hid_kbd.c`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/ASF/common/services/usb/class/hid/device/joystick/udi_hid_kbd.c) & [`udi_hid_kbd.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/ASF/common/services/usb/class/hid/device/joystick/udi_hid_kbd.h): Provides the low-level implementation of the USB HID keyboard functionality.
 
 ---
 
