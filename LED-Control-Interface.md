@@ -1,4 +1,4 @@
-The **LED Control Interface** is one of three USB HID sub-devices within the EVi FrontPanel composite firmware. Its primary function is to allow host-controlled operation of front-panel LEDs through custom HID output reports. Facilitates the relay of custom internal data from device to host (LED state bitmap, keypad state bitmap, etc).
+The LED Control Interface is one of three USB HID sub-devices within the EVi FrontPanel composite firmware. Its primary function is to allow host-controlled operation of front-panel LEDs through custom HID output reports. Facilitates the relay of custom internal data from device to host (LED state bitmap, keypad state bitmap, etc).
 
 ---
 
@@ -10,20 +10,9 @@ The **LED Control Interface** is one of three USB HID sub-devices within the EVi
 
 ---
 
-## Related Files
-
-- `udi_hid_led.c`
-- `udi_hid_led.h`
-- `conf_usb.h`
-- `led.c/h`
-
----
-
 ## LED Hardware Configuration
 
 The EVi FrontPanel utilizes eight front-panel LEDs, one status LED, and one power LED. The LEDs are driven through dedicated GPIO pins configured as active-low outputs.
-
-### GPIO Configuration
 
 - **Front-panel LEDs (LED1–LED8)**: PORTA (bits 0–7).
 - **Status LED**: PORTB (bit 6).
@@ -48,52 +37,34 @@ Byte 1: Special Command Code
 
 ---
 
-## Functional Description
+## Functional Description & Logic
 
-### Initialization
+#### Initialization Flow
 
-The LED module (`led.c`) initializes GPIO pins to output mode and sets initial LED states to off:
+1. Upon USB enumeration, the host enables the LED interface.
+2. `udi_hid_led_enable()` initializes the HID state machine.
+3. The firmware continuously outputs bitmaps of of the current LED, keypad, and joystick states via HID IN reports.
+4. The firmware routinely polls for direct commands from the host device via HID OUT reports and responds accordingly.
 
-```c
-void led_init(void);
-```
+The LED interface logic is executed in the following functions:
 
-### LED Control Functions
+- `led_setState`: immediately updates all LEDs to match the desired bitmap.
+- `led_getMap`: returns the current LED bitmask for packaging into the HID IN report.
+- `led_usbTask`: constructs and sends the 7-byte IN report containing the LED, keypad, and joystick states
+- `led_command`: reads the HID OUT report from the host and handles both LED bitmask control and special command codes.
+> *The LED interface listens for 2-byte HID OUT reports. Byte 0 contains the LED bitmask, while Byte 1 contains an optional control code. If a valid command code is received (START, STOP, STATUS ON/OFF), it overrides the direct LED control (Byte 0).*
 
-Basic LED operations:
+### Sending & Receiving Reports
 
-```c
-void led_allOn(void);
-void led_allOff(void);
-void led_on(uint8_t mask);
-void led_off(uint8_t mask);
-void led_toggle(uint8_t mask);
-void led_setState(uint8_t mask);
-
-// Status LED control
-void led_statusOn(void);
-void led_statusOff(void);
-void led_statusToggle(void);
-```
-
-### Idle LED Sequence
-
-Automated idle LED sequence can be activated and deactivated:
+The following functions are used to transmit and interpret HID reports:
 
 ```c
-void idle_start(void);
-void idle_stop(void);
-void idle_poll(void);
-bool idleStatus(void);
+bool udi_hid_led_send_report_in(uint8_t *data);
+void udi_hid_led_send_report_out(uint8_t *data);
 ```
 
-### LED State Map
-
-Maintains an internal map of the current state of each LED:
-
-```c
-uint16_t led_getMap(void);
-```
+- IN Report (Device -> Host): Sent by `led_usbTask()` to communicate LED, keypad, and joystick states.
+- OUT Report (Host -> Device): Received by `udi_hid_led_set_report_out()` and handled by `led_command()` to modify LEDs.
 
 ---
 
@@ -126,6 +97,11 @@ Included in the composite descriptor macros:
 - `main.c`: Enables/disables interface based on USB events.
 - `io.c/h`: Configures GPIO pins for LEDs.
 - `ui.c/h`: Provides higher-level control and processing of LED state changes.
+- `led.c/h`: LED state management, including setting, toggling, and retrieving LED bitmaps.
+- `joystick.c/h`: Contributes joystick bitmap state for inclusion in the composite IN report.
+- `keypad.c/h`: Contributes keypad bitmap state for inclusion in the composite IN report.
+- `conf_usb.h`: Declares USB descriptor configuration and links the HID LED interface to the composite device.
+- `udi_hid_led.c/h`: Provides the low-level implementation of the USB HID LED functionality and handles HID report transfers.
 
 ---
 
