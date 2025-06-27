@@ -71,7 +71,7 @@ The device uses the following USB descriptor configuration ([`conf_usb.h`](https
 - **Endpoints**: 4 endpoints (control, keyboard, joystick, LEDs)
 - **Interfaces**: 3 interfaces (keyboard, joystick, LEDs)
 
-| Device | Interface # | IN EP # | IN EP Addr | IN EP Report Size (B) | OUT EP # | OUT EP Addr | OUT EP Report Size (B) |
+| Device | Interface Number | IN EP Number | IN EP Address | IN EP Report Size (Bytes) | OUT EP Number | OUT EP Address | OUT EP Report Size (Bytes) |
 | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
 | Keyboard | 0 | 1 | 0x81 | 8 | N/A | N/A | N/A |
 | Joystick | 1 | 2 | 0x82 | 2 | N/A | N/A | N/A |
