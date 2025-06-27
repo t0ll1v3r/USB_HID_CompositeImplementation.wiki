@@ -1,5 +1,3 @@
-# LED Control Interface
-
 The **LED Control Interface** is one of three USB HID sub-devices within the EVi FrontPanel composite firmware. Its primary function is to allow host-controlled operation of front-panel LEDs through custom HID output reports. Facilitates the relay of custom internal data from device to host (LED state bitmap, keypad state bitmap, etc).
 
 ---
