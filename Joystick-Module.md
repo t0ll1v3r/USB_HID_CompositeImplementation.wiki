@@ -1,4 +1,4 @@
-This page details the **Joystick Module** (`joystick.c/h`) within the EVi FrontPanel firmware, describing its hardware interactions, internal logic, and integration with the USB Joystick Interface.
+This page details the **Joystick Module** within the EVi FrontPanel firmware, describing its hardware interactions, internal logic, and integration with the USB Joystick Interface.
 
 ---
 
@@ -37,7 +37,7 @@ The module configures GPIO pins for slider inputs and sets initial states:
 ```c
 void io_init(void);
 ```
-> *Handled via io_init() in [`io.c`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/io.c)*
+> *Handled via io_init() in [io.c](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/io.c)*
 
 ### Slider Scanning Logic
 
@@ -86,7 +86,7 @@ uint32_t jstk_getMap(void);
 
 ## Integration with Joystick Interface
 
-The Joystick Module provides processed axis values to the Joystick Interface by calling `udi_hid_joystick_send_report_in()` (located in [`udi_hid_joystick.c`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/ASF/common/services/usb/class/hid/device/joystick/udi_hid_joystick.c) & [`udi_hid_joystick.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/ASF/common/services/usb/class/hid/device/joystick/udi_hid_joystick.h)).
+The Joystick Module provides processed axis values to the Joystick Interface by calling `udi_hid_joystick_send_report_in()` (located in [udi_hid_joystick.c](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/ASF/common/services/usb/class/hid/device/joystick/udi_hid_joystick.c) & [udi_hid_joystick.h](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/ASF/common/services/usb/class/hid/device/joystick/udi_hid_joystick.h)).
 
 ---
 
