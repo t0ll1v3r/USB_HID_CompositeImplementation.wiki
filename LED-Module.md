@@ -69,10 +69,6 @@ void led_quiet_allOff(void);
 void led_quiet_setState(uint8_t mask);
 ```
 
-### LED State Mapping
-
-
-
 ### Idle Sequence Control
 
 ```c
@@ -84,10 +80,9 @@ bool idleStatus(void);
 
 ### LED State Tracking
 
-The module maintains an internal boolean array (`ledMap`) that tracks the state of each LED:
+Provides an internal boolean array (`ledMap`) that tracks the state of each LED:
 
 ```c
-static bool ledMap[16];
 uint16_t led_getMap(void);
 ```
 
