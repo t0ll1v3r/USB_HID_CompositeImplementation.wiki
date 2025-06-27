@@ -60,7 +60,7 @@ Reports are constructed and sent inside the `jstk_usbTask()` function after dete
 
 ## USB Descriptor Configuration
 
-The joystick interface is configured in `conf_usb.h` as part of the composite descriptor:
+The joystick interface is configured in [`conf_usb.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/config/conf_usb.h) as part of the composite descriptor:
 
 ```c
 #define UDI_HID_JOYSTICK_ENABLE_EXT()  main_joystick_enable()
@@ -84,12 +84,12 @@ It is included in the composite descriptor macros:
 
 ## Dependencies
 
-- `main.c`: Enables/disables interface based on USB events.
-- `io.c/h`: Initialize GPIO for slider inputs.
-- `ui.c/h`: Coordinates joystick logic, including USB reporting and test mode LED feedback.
-- `joystick.c/h`: Implements all core logic for reading slider positions, mapping values, building HID reports, and managing test-mode LED output
-- `conf_usb.h`: Declares USB descriptor configuration and links the HID joystick to the composite device.
-- `udi_hid_joystick.c/h`: Provides the low-level implementation of the USB HID joystick functionality.
+- [`main.c`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/main.c) & [`main.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/main.h): Enables/disables interface based on USB events.
+- [`io.c`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/io.c) & [`io.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/io.h): Initialize GPIO for slider inputs.
+- [`ui.c`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/ui.c) & [`ui.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/ui.h): Coordinates joystick logic, including USB reporting and test mode LED feedback.
+- [`joystick.c`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/joystick.c) & [`joystick.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/joystick.h): Implements all core logic for reading slider positions, mapping values, building HID reports, and managing test-mode LED output
+- [`conf_usb.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/config/conf_usb.h): Declares USB descriptor configuration and links the HID joystick to the composite device.
+- [`udi_hid_joystick.c`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/ASF/common/services/usb/class/hid/device/joystick/udi_hid_joystick.c) & [`udi_hid_joystick.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/ASF/common/services/usb/class/hid/device/joystick/joystick.h): Provides the low-level implementation of the USB HID joystick functionality.
 
 ---
 
