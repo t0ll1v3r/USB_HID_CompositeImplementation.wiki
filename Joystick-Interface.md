@@ -1,5 +1,3 @@
-# Joystick Interface
-
 The **Joystick Interface** is one of three USB HID sub-devices in the EVi FrontPanel composite firmware. Its primary responsibility is interpreting discrete slider inputs and reporting them as standard joystick HID inputs to the host PC. This interface works alongside hardware logic for the physical slider switches.
 
 ---
