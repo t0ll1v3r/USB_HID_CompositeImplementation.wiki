@@ -34,7 +34,7 @@ Horizontal Slider: PORTE (bits 0-7), PORTB (bits 0-3)
 
 ### Initialization
 
-- The module configures GPIO pins for slider inputs and sets initial states:
+The module configures GPIO pins for slider inputs and sets initial states:
 
 ```c
 // handled via io_init() in io.c
@@ -43,14 +43,14 @@ void io_init(void);
 
 ### Slider Scanning Logic
 
-- Periodically scans slider inputs to determine active button positions:
+Periodically scans slider inputs to determine active button positions:
 
 ```c
 uint16_t jstk_readVertRaw(void);
 uint16_t jstk_readHoriRaw(void);
 ```
 
-- Each scan processes raw hardware inputs and converts them to an active button index:
+Each scan processes raw hardware inputs and converts them to an active button index:
 
 ```c
 int8_t jstk_scan(uint16_t slider_bits);
@@ -58,7 +58,7 @@ int8_t jstk_scan(uint16_t slider_bits);
 
 ### Position and Axis Conversion
 
-- Converts discrete button indices into HID-compatible joystick axis values (range 0-255, centered at 128):
+Reads & converts discrete button indices into HID-compatible joystick axis values (range 0-255, centered at 128):
 
 ```c
 int8_t jstk_readVertIndex(void);
@@ -66,11 +66,9 @@ int8_t jstk_readHoriIndex(void);
 uint8_t jstk_idxToAxis(int8_t idx);
 ```
 
-- Uses a predefined lookup table (`jstk_idx2axis`).
-
 ### Joystick Mask Generation
 
-- Generates an LED mask indicating the current joystick position:
+Generates an LED mask indicating the current joystick position:
 
 ```c
 uint8_t jstk_ledMask(int8_t idx);
@@ -78,17 +76,17 @@ uint8_t jstk_ledMask(int8_t idx);
 
 ### HID Report Generation
 
-- Creates and manages HID reports sent to the host PC when slider positions change:
+Creates and manages HID reports sent to the host PC when slider positions change:
 
 ```c
 void jstk_usbTask(void);
 ```
 
-- Reports include two bytes (horizontal and vertical axes).
+Reports include two bytes (horizontal and vertical axes).
 
 ### Slider State Mapping
 
-- Provides a map of active slider positions for both axes, packaged into a single 24-bit integer (vertical in bits 0-11, horizontal in bits 12-23):
+Provides a map of active slider positions for both axes, packaged into a single 24-bit integer (vertical in bits 0-11, horizontal in bits 12-23):
 
 ```c
 uint32_t jstk_getMap(void);
