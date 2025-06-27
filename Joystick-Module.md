@@ -1,5 +1,3 @@
-# Joystick Module
-
 This page details the Joystick Module within the EVi FrontPanel firmware, describing its hardware interactions, internal logic, and integration with other firmware modules, particularly the Joystick Interface.
 
 ---
