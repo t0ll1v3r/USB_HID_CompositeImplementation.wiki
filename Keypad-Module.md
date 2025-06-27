@@ -1,4 +1,4 @@
-This page details the **Keypad Module** (`keypad.c/h`) within the EVi FrontPanel firmware, describing its hardware interactions, internal logic, and integration with other firmware modules, especially the Keyboard Interface.
+This page details the **Keypad Module** within the EVi FrontPanel firmware, describing its hardware interactions, internal logic, and integration with other firmware modules, especially the Keyboard Interface.
 
 ---
 
@@ -10,8 +10,8 @@ The Keypad Module directly manages hardware interactions for the front-panel key
 
 ## Files
 
-- **Implementation**: `keypad.c`
-- **Header**: `keypad.h`
+- **Implementation**: [`keypad.c`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/keypad.c)
+- **Header**: [`keypad.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/keypad.h)
 
 ---
 
@@ -81,7 +81,7 @@ uint16_t kbd_getMap(void);
 
 ## Integration with Keyboard Interface
 
-The Keypad Module outputs processed key states and HID codes directly to the Keyboard Interface (`udi_hid_kbd.c/h`) via calls to `udi_hid_kbd_down()` and `udi_hid_kbd_up()`.
+The Keypad Module outputs processed key states and HID codes directly to the Keyboard Interface ([`udi_hid_kbd.c`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/ASF/common/services/usb/class/hid/device/joystick/udi_hid_kbd.c) & [`udi_hid_kbd.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/ASF/common/services/usb/class/hid/device/joystick/udi_hid_kbd.h)) via calls to `udi_hid_kbd_down()` and `udi_hid_kbd_up()`.
 > *Multiple simultaneous keypress are not allowed (only one keycode is sent at a time).*
 
 ---
