@@ -29,7 +29,7 @@ The EVi FrontPanel project is a custom USB Human Interface Device (HID) solution
 
 ### Initialization and Setup
 
-The firmware initializes hardware interfaces and USB configurations at startup, including clock setup, interrupt initialization, and GPIO configurations.
+The firmware initializes hardware interfaces and USB configurations at startup.
 
 - [`main.c`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/main.c) and [`main.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/main.h) manage the entry point and USB device lifecycle.
 - [`io.c`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/io.c) and [`io.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/io.h) handle GPIO initialization and configuration.
