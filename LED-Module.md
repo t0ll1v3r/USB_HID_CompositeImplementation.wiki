@@ -1,4 +1,4 @@
-This page details the **LED Module** within the EVi FrontPanel firmware, outlining its responsibilities, hardware interactions, and internal logic.
+This page details the LED Module within the EVi FrontPanel firmware, outlining its responsibilities, hardware interactions, and internal logic.
 
 ---
 
@@ -49,7 +49,7 @@ void led_toggle(uint8_t mask);
 void led_setState(uint8_t mask);
 ```
 
-Status LED Operations:
+Control functions for status LED:
 
 ```c
 void led_statusOn(void);
@@ -67,14 +67,17 @@ void led_quiet_setState(uint8_t mask);
 
 ### Idle Sequence Control
 
+Drives the idle LED animation, which begins automatically when first plugged in.
+
 ```c
 void idle_start(void);
 void idle_stop(void);
 void idle_poll(void);
 bool idleStatus(void);
 ```
+> The idle sequence disables automatically when user activity is detected. 
 
-### LED State Tracking
+### LED State Mapping
 
 Maintains an internal boolean array (`ledMap`) that tracks the state of each LED.
 
@@ -82,6 +85,12 @@ Maintains an internal boolean array (`ledMap`) that tracks the state of each LED
 void led_updateState(uint8_t mask, bool state);
 uint16_t led_getMap(void);
 ```
+
+---
+
+## Integration with LED Control Interface
+
+The LED module directly controls and maintains a bitmap of the 9 front panel LEDs (8 regular + 1 status). Many of the LED control functions are publicly available and utilized by other files (such as `ui.c/h`). The module also performs the startup sequence and manages the idle LED animation.
 
 ---
 
