@@ -1,5 +1,3 @@
-# Keypad Module
-
 This page details the Keypad Module within the EVi FrontPanel firmware, describing its hardware interactions, internal logic, and integration with other firmware modules, especially the Keyboard Interface.
 
 ---
