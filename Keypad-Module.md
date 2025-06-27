@@ -4,7 +4,7 @@ This page details the Keypad Module within the EVi FrontPanel firmware, describi
 
 ## Overview
 
-The Keypad Module directly manages hardware interactions for the front-panel keypad, processing button presses and providing structured output to higher-level interfaces. It detects, scans, and translates raw keypad inputs into defined key states and USB-compatible key codes.
+The Keypad Module directly manages hardware interactions for the front-panel keypad, processing processing front-panel button presses and outputting key data to the USB HID Keyboard Interface. It detects, scans, and translates raw keypad inputs into defined key states and USB-compatible key codes.
 
 ---
 
@@ -52,7 +52,7 @@ Initializes hardware I/O ports, configures keypad matrix columns and rows, and s
 void keypad_init(void);
 ```
 
-### Scanning Logic
+### Keypad Scanning Logic
 
 Periodically scans keypad matrix to detect active key presses:
 
@@ -60,29 +60,29 @@ Periodically scans keypad matrix to detect active key presses:
 void keypad_poll(void);
 ```
 
-### State Management
-
-Maintains current and previous key states:
-
-```c
-uint8_t keypad_getState(void); // returns press/release state
-uint8_t keypad_getCode(void);  // returns last detected HID key code
-```
-
 ### Key Reporting
 
-Passes key presses/releases & generates USB HID keyboard events:
+Generates USB HID key events based on current button state. Handles both normal and test modes:
 
 ```C
 void keypad_report(void);
 ```
-> In test mode (enabled via a hardware switch), key presses directly toggle corresponding front-panel LEDs.
+> *In test mode (enabled via a hardware switch), key presses toggle associated front-panel LEDs instead of sending USB reports.*
+
+### Keypad State Mapping
+
+Provides a bitmap of each key's state (press/release), packaged into a single 9-bit boolean array (function keys are 0-3, control keys are 4-8):
+
+```c
+uint16_t kbd_getMap(void); 
+```
 
 ---
 
 ## Integration with Keyboard Interface
 
-The Keypad Module outputs processed key states and HID codes directly to the Keyboard Interface (`udi_hid_kbd.c/h`).
+The Keypad Module outputs processed key states and HID codes directly to the Keyboard Interface (`udi_hid_kbd.c/h`) via calls to `udi_hid_kbd_down()` and `udi_hid_kbd_up()`.
+> *Multiple simultaneous keypress are not allowed (only one keycode is sent at a time).*
 
 ---
 
