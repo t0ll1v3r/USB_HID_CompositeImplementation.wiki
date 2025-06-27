@@ -6,7 +6,7 @@ Welcome to the documentation wiki for the **UniWest EVi FrontPanel Project**, a 
 
 ## Project Overview
 
-The EVi FrontPanel is a custom USB Human Interface Device (HID) solution developed for the UniWest EVi system. Built using the Microchip ATxmega256A3U microcontroller, this device serves multiple roles, including user input (via joystick and keypad) and visual feedback through LEDs.
+The EVi FrontPanel project is a custom USB Human Interface Device (HID) solution developed for the UniWest EVi system. Built using the Microchip ATxmega256A3U microcontroller, this device serves multiple roles, including user input (via joystick and keypad) and visual feedback through LEDs.
 
 ### Key Functionalities:
 
@@ -27,7 +27,7 @@ The EVi FrontPanel is a custom USB Human Interface Device (HID) solution develop
 - **Joystick Sliders**: 1 vertical & 1 horizontal slider
 
 #### Output Devices
-- **LED Indicators**: Eight front-panel LEDs and one status LED controlled via USB.
+- **LED Indicators**: 8 front-panel LEDs, 1 dedicated status LED
 
 ---
 
@@ -39,7 +39,7 @@ The firmware initializes hardware interfaces and USB configurations at startup, 
 
 - `main.c` and `main.h` manage the entry point and USB device lifecycle.
 - `io.c` and `io.h` handle GPIO initialization and configuration.
-- `conf_usb.h` defines composite (and sub-device) USB descriptors.
+- `conf_usb.h` defines the HID composite (and sub-device) USB descriptors.
 
 ### USB HID Interfaces
 
@@ -64,7 +64,7 @@ The composite device is divided into three USB HID sub-devices:
 - **[Keypad Module](Keypad%20Module) (`keypad.c/h`)**: Handles keypad scanning, key state tracking, and USB reporting.
 - **[Joystick Module](Joystick%20Module) (`joystick.c/h`)**: Reads discrete slider inputs, converts positions to joystick axes, and sends USB reports.
 - **[LED Module](LED%20Module) (`led.c/h`)**: Controls LED states, sequences, and activity indicators.
-- **[UI Module](UI%20Module) (`ui.c/h`)**: central controller for all other modules
+- **[UI Module](UI%20Module) (`ui.c/h`)**: Acts as the central controller coordinating all modules.
 
 ---
 
@@ -82,7 +82,7 @@ The device uses the following USB descriptor configuration (`conf_usb.h`):
 ## Usage & Testing
 
 ### Connecting the Device
-Plugging the device into a host PC will enumerate it as a composite HID device, automatically recognized by operating systems as a keyboard and joystick. LED functionality can be controlled via custom software scripts and GUI applications provided with the project.
+Plugging the device into a host PC will enumerate it as a composite HID device, automatically recognized by operating systems as a keyboard and joystick. LED functionality is accessible through the provided GUI application, as well as with custom scripts or terminal commands.
 
 ### Testing and Diagnostics
 Test modes are provided:
