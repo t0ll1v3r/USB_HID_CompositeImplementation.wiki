@@ -85,9 +85,8 @@ The device uses the following USB descriptor configuration ([`conf_usb.h`](https
 Plugging the device into a host PC will enumerate it as a composite HID device, automatically recognized by operating systems as a keyboard and joystick. LED functionality is accessible through the provided GUI application, as well as with custom scripts or terminal commands.
 
 #### Testing and Diagnostics
-Test modes are provided:
 - **Hardware Test Mode**: Toggle LEDs directly via hardware switches.
-- **Software Test Scripts**: Verify HID functionality through provided Python scripts ([`hid_composite_monitory.py`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/Scripts/hid_composite_monitory.py), [`EVI_FrontPanel_GUI.py`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/Scripts/EVI_FrontPanel_GUI.py)).
+- **Software Testing Scripts**: Verify HID functionality through provided Python scripts ([`hid_composite_monitory.py`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/Scripts/hid_composite_monitory.py), [`EVI_FrontPanel_GUI.py`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/Scripts/EVI_FrontPanel_GUI.py)).
 
 ---
 
