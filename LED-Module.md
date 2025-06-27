@@ -51,15 +51,13 @@ void led_toggle(uint8_t mask);
 void led_setState(uint8_t mask);
 ```
 
-### Status LED Operations
+Status LED Operations:
 
 ```c
 void led_statusOn(void);
 void led_statusOff(void);
 void led_statusToggle(void);
 ```
-
-### Silent LED Control
 
 Functions to update LED states internally without triggering activity detection:
 
@@ -80,9 +78,10 @@ bool idleStatus(void);
 
 ### LED State Tracking
 
-Provides an internal boolean array (`ledMap`) that tracks the state of each LED:
+Maintains an internal boolean array (`ledMap`) that tracks the state of each LED.
 
 ```c
+void led_updateState(uint8_t mask, bool state);
 uint16_t led_getMap(void);
 ```
 
