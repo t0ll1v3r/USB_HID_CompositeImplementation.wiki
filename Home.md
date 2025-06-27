@@ -37,57 +37,63 @@ The EVi FrontPanel project is a custom USB Human Interface Device (HID) solution
 
 The firmware initializes hardware interfaces and USB configurations at startup, including clock setup, interrupt initialization, and GPIO configurations.
 
-- `main.c` and `main.h` manage the entry point and USB device lifecycle.
-- `io.c` and `io.h` handle GPIO initialization and configuration.
-- `conf_usb.h` defines the HID composite (and sub-device) USB descriptors.
+- [`main.c`](src/master/CompositeImplementation/src/main.c) and [`main.h`](src/master/CompositeImplementation/src/main.h) manage the entry point and USB device lifecycle.
+- [`io.c`](src/master/CompositeImplementation/src/modules/io.c) and [`io.h`](src/master/CompositeImplementation/src/modules/io.h) handle GPIO initialization and configuration.
+- [`conf_usb.h`](src/master/CompositeImplementation/src/config/conf_usb.h) defines the HID composite (and sub-device) USB descriptors.
 
 ### USB HID Interfaces
 
 The composite device is divided into three USB HID sub-devices:
 
-#### - [Keyboard Interface](Keyboard%20Interface)
-- Defined in `udi_hid_kbd.c` and `udi_hid_kbd.h`.
+#### - [Keyboard Interface](wiki/Keyboard%20Interface)
+- Defined in [`udi_hid_kbd.c`](src/master/CompositeImplementation/src/ASF/common/services/usb/class/hid/device/kbd/udi_hid_kbd.c) and [`udi_hid_kbd.h`](src/master/CompositeImplementation/src/ASF/common/services/usb/class/hid/device/kbd/udi_hid_kbd.h).
 - Reports keypad input as standard HID keyboard events.
 
-#### - [Joystick Interface](Joystick%20Interface)
-- Defined in `udi_hid_joystick.c` and `udi_hid_joystick.h`.
+#### - [Joystick Interface](wiki/Joystick%20Interface)
+- Defined in [`udi_hid_joystick.c`](src/master/CompositeImplementation/src/ASF/common/services/usb/class/hid/device/joystick/udi_hid_joystick.c) and [`udi_hid_joystick.h`](src/master/CompositeImplementation/src/ASF/common/services/usb/class/hid/device/joystick/udi_hid_joystick.h).
 - Reports joystick position via discrete button indexing and HID joystick descriptors.
 
-#### - [LED Control Interface](LED%20Control%20Interface)
-- Defined in `udi_hid_led.c` and `udi_hid_led.h`.
+#### - [LED Control Interface](wiki/LED%20Control%20Interface)
+- Defined in [`udi_hid_led.c`](src/master/CompositeImplementation/src/ASF/common/services/usb/class/hid/device/led/udi_hid_led.c) and [`udi_hid_led.h`](src/master/CompositeImplementation/src/ASF/common/services/usb/class/hid/device/led/udi_hid_led.h).
 - Allows host-to-device LED control via HID output reports.
 
 ---
 
 ## Software Modules
 
-- **[Keypad Module](Keypad%20Module) (`keypad.c/h`)**: Handles keypad scanning, key state tracking, and USB reporting.
-- **[Joystick Module](Joystick%20Module) (`joystick.c/h`)**: Reads discrete slider inputs, converts positions to joystick axes, and sends USB reports.
-- **[LED Module](LED%20Module) (`led.c/h`)**: Controls LED states, sequences, and activity indicators.
-- **[UI Module](UI%20Module) (`ui.c/h`)**: Acts as the central controller coordinating all modules.
+- **[Keypad Module](wiki/Keypad%20Module)** ([`keypad.c`](src/master/CompositeImplementation/src/modules/keypad.c) and [`keypad.h`](src/master/CompositeImplementation/src/modules/keypad.h))**:** Handles keypad scanning, key state tracking, and USB reporting.
+- **[Joystick Module](wiki/Joystick%20Module)** ([`joystick.c`](src/master/CompositeImplementation/src/modules/joystick.c) and [`joystick.h`](src/master/CompositeImplementation/src/modules/joystick.h))**:** Reads discrete slider inputs, converts positions to joystick axes, and sends USB reports.
+- **[LED Module](wiki/LED%20Module)** ([`led.c`](src/master/CompositeImplementation/src/modules/led.c) and [`led.h`](src/master/CompositeImplementation/src/modules/led.h))**:** Controls LED states, sequences, and activity indicators.
+- **[UI Module](wiki/UI%20Module)** ([`ui.c`](src/master/CompositeImplementation/src/modules/ui.c) and [`ui.h`](src/master/CompositeImplementation/src/modules/ui.h))**:** Acts as the central controller coordinating all modules.
 
 ---
 
 ## USB Configuration
 
-The device uses the following USB descriptor configuration (`conf_usb.h`):
+The device uses the following USB descriptor configuration ([`conf_usb.h`](src/master/CompositeImplementation/src/config/conf_usb.h)):
 
 - **Vendor ID**: ATMEL
 - **Product ID**: 0x2133 (Custom HID Composite Device)
 - **Endpoints**: 4 endpoints (control, keyboard, joystick, LEDs)
 - **Interfaces**: 3 interfaces (keyboard, joystick, LEDs)
 
+| Device | Interface # | IN EP # | IN EP Addr | IN EP Report Size (B) | OUT EP # | OUT EP Addr | OUT EP Report Size (B) |
+| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| Keyboard | 0 | 1 | 0x81 | 8 | N/A | N/A | N/A |
+| Joystick | 1 | 2 | 0x82 | 2 | N/A | N/A | N/A |
+| LED | 2 | 4 | 0x84 | 7 | 3 | 0x03 | 2 |
+
 ---
 
 ## Usage & Testing
 
-### Connecting the Device
+#### Connecting the Device
 Plugging the device into a host PC will enumerate it as a composite HID device, automatically recognized by operating systems as a keyboard and joystick. LED functionality is accessible through the provided GUI application, as well as with custom scripts or terminal commands.
 
-### Testing and Diagnostics
+#### Testing and Diagnostics
 Test modes are provided:
 - **Hardware Test Mode**: Toggle LEDs directly via hardware switches.
-- **Software Test Scripts**: Verify HID functionality through provided Python scripts (`hid_joystick_monitor.py`, `EVI_FrontPanel_GUI.py`).
+- **Software Test Scripts**: Verify HID functionality through provided Python scripts ([`hid_composite_monitory.py`](src/master/Scripts/hid_composite_monitory.py), [`EVI_FrontPanel_GUI.py`](src/master/Scripts/EVI_FrontPanel_GUI.py)).
 
 ---
 
