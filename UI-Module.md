@@ -1,5 +1,3 @@
-# UI Module
-
 This page outlines the **UI Module** (`ui.c/h`) of the EVi FrontPanel firmware. It serves as the centralized controller for processing and coordinating inputs, outputs, LED activity, and USB communication among the various subsystems.
 
 ---
