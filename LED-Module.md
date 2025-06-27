@@ -1,4 +1,4 @@
-This page details the LED Module within the EVi FrontPanel firmware, outlining its responsibilities, hardware interactions, and internal logic.
+This page details the **LED Module** (`led.c/h`) within the EVi FrontPanel firmware, outlining its responsibilities, hardware interactions, and internal logic.
 
 ---
 
