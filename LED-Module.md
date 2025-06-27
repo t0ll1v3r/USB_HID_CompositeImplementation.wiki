@@ -43,12 +43,12 @@ void led_init(void);
 Primary control functions for front panel LEDs:
 
 ```c
-void led_allOn(void);            // Turns all LEDs on
-void led_allOff(void);           // Turns all LEDs off
-void led_on(uint8_t mask);       // Turns specified LEDs on
-void led_off(uint8_t mask);      // Turns specified LEDs off
-void led_toggle(uint8_t mask);   // Toggles specified LEDs
-void led_setState(uint8_t mask); // Directly sets the specified LED states
+void led_allOn(void);
+void led_allOff(void);
+void led_on(uint8_t mask);
+void led_off(uint8_t mask);
+void led_toggle(uint8_t mask);
+void led_setState(uint8_t mask);
 ```
 
 ### Status LED Operations
