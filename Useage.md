@@ -44,9 +44,8 @@ py -m pip install hidapi
 
 ## Using the GUI
 - The script auto-detects the LED, keypad, and joystick interfaces
-- Click on the various on-screen buttons to toggle LEDs and interact with the device
 - Monitor the LEDs, buttons, and joysticks in real-time as you interact with the hardware.
-	- At the top, the LED indicators turn red when their corresponding LED is *ON*, and grey and their LED is *OFF*. The buttons immediately below the LED indicator can be used to manually toggle each LED.
+	- At the top, the LED indicators turn red when their corresponding LED is *ON*, and grey and their LED is *OFF*. The buttons immediately below the LED indicators can be used to manually toggle each LED.
 	- The leftmost LED is the status LED, which has some unique behavior. The status LED's indicator turns yellow when *ON*.
 	- The large square box with the dot inside is the joystick indicator. The small dots below and to the right of the box are the joystick button indicators, which correspond to the 12 vertical and 12 horizontal discrete buttons which can be pressed on each slider.
 	- In the bottom and far right side are the keypad button indicators, colored in blue. 
