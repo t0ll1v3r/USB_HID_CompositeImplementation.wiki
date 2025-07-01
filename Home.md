@@ -1,6 +1,6 @@
 # EVi FrontPanel Project Wiki
 
-Welcome to the documentation wiki for the **UniWest EVi FrontPanel Project**, a USB HID Composite device integrating keyboard, joystick, and LED control functionalities.
+Welcome to the documentation wiki for the **UniWest EVi FrontPanel Project**, a USB HID Composite device integrating keyboard, joystick, and LED control functionalities. For a usage guide of getting started with the GUI, go [here](Useage).
 
 ---
 
