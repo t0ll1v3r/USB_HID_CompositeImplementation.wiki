@@ -79,4 +79,4 @@ The Joystick Module provides processed axis values to the Joystick Interface ([`
 
 ---
 
-[Home](wiki/Home)
+[Home](Home)
