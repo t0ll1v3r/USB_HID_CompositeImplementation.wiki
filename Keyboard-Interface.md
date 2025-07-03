@@ -10,16 +10,34 @@ The **Keyboard Interface** is one of the three USB HID sub-devices in the EVi Fr
 
 ---
 
+## Hardware Ports
+
+The keyboard interface has 9 keys: 4 function keys and 5 control keys. Keypress detection is driven through dedicated GPIO pins configured as active-low inputs.
+
+- Port F, Pins 0-7
+- Port B, Pin 7
+
+The keypad matrix is configured as follows:
+
+|         |  PF0  |  PF1   |   PF2   | PF3  | PB7  |
+| :-----: | :---: | :----: | :-----: | :--: | :--: |
+| **PF4** | Null  | Enter  | Display |      |      |
+| **PF5** | Clear | Cancel |         |      |      |
+| **PF6** |       |        |         |  F1  |  F3  |
+| **PF7** |       |        |         |  F2  |  F4  |
+
+
 ## HID Report Format
 
-The keyboard interface uses the standard USB HID 8-byte input report format defined for keyboards:
+The keyboard interface generates a standard USB HID 8-byte *IN* report format defined for keyboards:
 
 ```
-Byte 0:   Modifier keys (e.g., Ctrl, Shift), always 0 in this design
+Byte 0:   Modifier keys (e.g., ctrl, shift), always 0 in this design
 Byte 1:   Reserved
-Byte 2–7: Up to 6 keycodes for 6 simultaneous key presses
+Byte 2–7: Keycodes
 ```
-> *Only a single keypress is encoded at a time. Pressing multiple keys simultaneously results in a null report.*
+
+> *The standard HID Keyboard 8-byte IN report allows for up to 6 keycodes reported simultenously, but in this device, only a single keypress is encoded at a time. Pressing multiple keys simultaneously results in a null report.*
 
 ---
 
@@ -29,6 +47,8 @@ The main keyboard logic is executed in the following functions:
 
 - `keypad_poll`: polls the keypad matrix and passes detected pressed to `keypad_report`
 - `keypad_report`: converts and transmits the detected key press into an HID keyboard report
+
+> Key presses are triggered on the release edge. If a key is pressed erroneously, any second simultaneous keypress will nullify all keys currently pressed. In other words, if a key is pressed on accident, just press any other key before you release the first key and both presses will be cancelled entirely.
 
 ### Initialization Flow
 
@@ -51,7 +71,7 @@ These functions are called by the `keypad_report()` function in the Keypad Modul
 
 ### USB Descriptor Configuration
 
-The keyboard interface is declared in [`conf_usb.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/config/conf_usb.h) as part of the composite configuration:
+The keyboard interface is declared in [`conf_usb.h`](src/master/CompositeImplementation/src/config/conf_usb.h) as part of the composite configuration:
 
 ```c
 #define UDI_HID_KBD_ENABLE_EXT() main_kbd_enable()
@@ -80,7 +100,7 @@ It is included in the composite descriptor macros:
 - [`led.c`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/led.c) & [`led.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/led.h): In test mode, keypad buttons toggle their corresponding LEDs.
 - [`keypad.c`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/keypad.c) & [`keypad.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/modules/keypad.h): Responsible for scanning the physical keypad and generating HID keycodes
 - [`conf_usb.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/config/conf_usb.h): Declares USB descriptor configuration and links the HID keyboard to the composite device.
-- [`udi_hid_kbd.c`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/ASF/common/services/usb/class/hid/device/joystick/udi_hid_kbd.c) & [`udi_hid_kbd.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/ASF/common/services/usb/class/hid/device/joystick/udi_hid_kbd.h): Provides the low-level implementation of the USB HID keyboard functionality.
+- [`udi_hid_kbd.c`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/ASF/common/services/usb/class/hid/device/kbd/udi_hid_kbd.c) & [`udi_hid_kbd.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/ASF/common/services/usb/class/hid/device/kbd/udi_hid_kbd.h): Provides the low-level implementation of the USB HID keyboard functionality.
 
 ---
 
