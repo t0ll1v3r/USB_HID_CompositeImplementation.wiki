@@ -1,12 +1,14 @@
 # EVi FrontPanel Project Wiki
 
-Welcome to the documentation wiki for the **UniWest EVi FrontPanel Project**, a USB HID Composite device integrating keyboard, joystick, and LED control functionalities. For a usage guide of getting started with the GUI, go [here](Useage).
+Welcome to the documentation wiki for the **UniWest EVi FrontPanel Project**, a USB HID Composite device integrating keyboard, joystick, and LED control functionalities.
 
 ---
 
 ## Project Overview
 
-The EVi FrontPanel project is a custom USB Human Interface Device (HID) solution developed for the UniWest EVi system. Built using the Microchip ATxmega256A3U microcontroller, this device serves multiple roles, including user input (via joystick and keypad) and visual feedback through LEDs.
+The EVi FrontPanel project is a custom USB Human Interface Device (HID) solution developed for the UniWest EVi system. Built using the Microchip ATxmega256A3U microcontroller, this device serves multiple roles, including user input (via joystick and keypad) and visual feedback through LEDs.  
+
+For a walkthrough on getting started with the front panel and using the GUI, visit the [**Usage Guide**](wiki/Useage).
 
 ---
 
@@ -82,11 +84,16 @@ The device uses the following USB descriptor configuration ([`conf_usb.h`](https
 ## Usage & Testing
 
 #### Connecting the Device
-Plugging the device into a host PC will enumerate it as a composite HID device, automatically recognized by operating systems as a keyboard and joystick. LED functionality is accessible through the provided GUI application, as well as with custom scripts or terminal commands.
+Plugging the device into a host PC will enumerate it as a composite HID device, automatically recognized by operating systems as a keyboard and joystick. LED functionality is accessible through the provided GUI application, as well as with custom scripts or terminal commands. Visit the [Usage Guide](wiki/Usage) for more information on usage and testing.
 
 #### Testing and Diagnostics
-- **Hardware Test Mode**: Toggle LEDs directly via hardware switches.
-- **Software Testing Scripts**: Verify HID functionality through provided Python scripts ([`hid_composite_monitory.py`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/Scripts/hid_composite_monitory.py), [`EVI_FrontPanel_GUI.py`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/Scripts/EVI_FrontPanel_GUI.py)).
+- **Hardware Test Mode**: Toggled via a hardware switch. When active, the HID devices will directly interface with the LEDs.
+- **Software Testing Scripts**: Verify HID functionality through provided Python scripts. The GUI script ([`EVi_FrontPanel_GUI`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/Scripts/EVi_FrontPanel_GUI.py)) is the most widely applicable, but other testing scripts are located within the [*Scripts*](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/Scripts) folder.
+
+> -[`hid_composite_monitor`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/Scripts/hid_composite_monitor.py): CLI monitor that parses the full 7-byte composite HID report (LEDs, keys, joystick) for low-level debugging   
+-[`inumFinder`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/Scripts/inumFinder.py): Enumerates the connect EVi’s VID/PID HID devices, showing each interface’s path and index   
+-[`led_mask`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/Scripts/led_mask.py): Allows control over the front panel LEDs directly from the terminal.   
+-[`led_gui_simple`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/Scripts/led_gui_simple.py): Small GUI panel which features 8 toggle buttons to control the 8 front-panel LEDs. Redundant compared to `EVi_FrontPanel_GUI`, but it's here if you want a simpler UI.
 
 ---
 
