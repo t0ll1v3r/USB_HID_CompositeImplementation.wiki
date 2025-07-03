@@ -10,19 +10,23 @@ The **Joystick Interface** is one of three USB HID sub-devices in the EVi FrontP
 
 ---
 
-## Joystick Input
+## Hardware Ports
 
 The joystick interface uses two sliders (vertical and horizontal), each consisting of 12 discrete button inputs, similar to piano keys being pressed in sequence. Each slider input is interpreted to represent joystick axes movements.
 
-- **Vertical Slider**: Reads from PORTC (bits 2-7) and PORTD (bits 0-5).
-- **Horizontal Slider**: Reads from PORTE (bits 0-7) and PORTB (bits 0-3).
+- Port C, bits 2-7 *(Vertical Slider Buttons 1-6)*
+- Port D, bits 0-5 *(Vertical Slider Buttons 7-12)*
+- Port E, bits 0-7 *(HorizontalH Slider Buttons 1-8)*
+- Port B, bits 0-3 *(Horizontal Slider Buttons 9-12)*
+
 > All slider bit inputs are active-low (pressed = 0).
+
 
 ---
 
 ## HID Report Format
 
-The joystick interface generates a 2-byte HID report:
+The joystick interface generates a 2-byte HID *IN* report:
 
 ```
 Byte 0: Horizontal axis (0 to 255, center at 128)
@@ -33,18 +37,20 @@ Byte 1: Vertical axis (0 to 255, center at 128)
 
 ## Joystick Logic
 
-#### Initialization Flow
-
-1. Upon USB enumeration, the host enables the joystick interface.
-2. `udi_hid_joystick_enable()` initializes the HID state machine.
-3. The firmware continuously polls the sliders and sends updated HID reports as needed.
-
 The main joystick logic is executed in the following functions:
 
 - `jstk_readVertIndex` and `jstk_readHoriIndex`: detect the currently active slider segment, or return -1 if no touch is detected.
 - `jstk_idxToAxis`: converts discrete slider positions to continuous HID axis values.
 - `jstk_usbTask`: builds and sends HID reports if slider positions change.
+
 > *The discrete slider buttons are converted into continuous values using a lookup table (`jstk_idx2axis`) with 12 discrete positions mapped into a standard joystick HID range (0-255), where 128 represents the centered position.*
+
+
+#### Initialization Flow
+
+1. Upon USB enumeration, the host enables the joystick interface.
+2. `udi_hid_joystick_enable()` initializes the HID state machine.
+3. The firmware continuously polls the sliders and sends updated HID reports as needed.
 
 ### Sending Joystick Events
 
@@ -60,7 +66,7 @@ Reports are constructed and sent inside the `jstk_usbTask()` function after dete
 
 ## USB Descriptor Configuration
 
-The joystick interface is configured in [`conf_usb.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/config/conf_usb.h) as part of the composite descriptor:
+The joystick interface is configured in `conf_usb.h` as part of the composite descriptor:
 
 ```c
 #define UDI_HID_JOYSTICK_ENABLE_EXT()  main_joystick_enable()
@@ -93,4 +99,4 @@ It is included in the composite descriptor macros:
 
 ---
 
-[Home](Home)
+[Home](wiki/Home)
