@@ -15,17 +15,6 @@ The LED Module directly manages hardware interactions for front-panel LEDs. It p
 
 ---
 
-## Hardware Configuration
-
-The module controls eight front-panel LEDs and one status LED configured as active-low outputs:
-
-```
-Front-panel LEDs: PORTA (bits 0–7)
-Status LED: PORTB (bit 6)
-```
-
----
-
 ## Functional Description
 
 ### Initialization
@@ -75,11 +64,13 @@ void idle_stop(void);
 void idle_poll(void);
 bool idleStatus(void);
 ```
+
 > The idle sequence disables automatically when user activity is detected. 
+
 
 ### LED State Mapping
 
-Maintains an internal boolean array (`ledMap`) that tracks the state of each LED.
+Maintains and provides a bitmap that tracks the state of each LED. The bitmap is packaged into a single 16-bit boolean array (LED1-LED8 are bits 0-7, bit 8 is the status LED, bits 9-15 are unused):
 
 ```c
 void led_updateState(uint8_t mask, bool state);
