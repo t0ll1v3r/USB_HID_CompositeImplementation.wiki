@@ -99,4 +99,4 @@ It is included in the composite descriptor macros:
 
 ---
 
-[Home](wiki/Home)
+[Home](wiki)
