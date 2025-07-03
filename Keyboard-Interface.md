@@ -71,7 +71,7 @@ These functions are called by the `keypad_report()` function in the Keypad Modul
 
 ### USB Descriptor Configuration
 
-The keyboard interface is declared in [`conf_usb.h`](src/master/CompositeImplementation/src/config/conf_usb.h) as part of the composite configuration:
+The keyboard interface is declared in [`conf_usb.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/config/conf_usb.h) as part of the composite configuration:
 
 ```c
 #define UDI_HID_KBD_ENABLE_EXT() main_kbd_enable()
