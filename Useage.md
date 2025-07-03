@@ -1,4 +1,4 @@
-# How to Use the EVi Front Panel Device
+# How to Test & Use the EVi Front Panel Device
 
 This guide covers how to install and run the GUI testing software for the EVi front panel, and how to verify that the LEDs, keypad switches, and joystick sliders are working properly.
 
@@ -10,7 +10,7 @@ This guide covers how to install and run the GUI testing software for the EVi fr
 
 - **Software**
 	- Python (w/ hidapi and Tkinter)
-	- clone or download [`EVi_FrontPanel_GUI.py`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/Scripts/EVi_FrontPanel_GUI.py) from my project repo ([*Scripts*](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/Scripts) folder)
+	- [`EVi_FrontPanel_GUI.py`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/Scripts/EVi_FrontPanel_GUI.py) testing script
 
 ## Installation & Setup
 
@@ -22,7 +22,8 @@ This guide covers how to install and run the GUI testing software for the EVi fr
 	- Click install now
 
 ### 2. Open Windows PowerShell
-1. Navigate to the folder which contains [`EVi_FrontPanel_GUI.py`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/Scripts/EVi_FrontPanel_GUI.py) (Again, within my repo it's the [*Scripts*](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/Scripts) folder)
+1. Clone or download [`EVi_FrontPanel_GUI.py`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/Scripts/EVi_FrontPanel_GUI.py) from my project repo (it's located in the [*Scripts*](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/Scripts) folder) and place it somewhere convenient on your device.
+2. Navigate to the local folder which contains `EVi_FrontPanel_GUI.py`.
 2. Shift + Right Click on the folder, click 'Open Powershell window here'
 
 > Any terminal application will work, Powershell is not uniquely necessary.
