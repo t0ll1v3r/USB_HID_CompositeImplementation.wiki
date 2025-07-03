@@ -24,7 +24,7 @@ This guide covers how to install and run the GUI testing software for the EVi fr
 ### 2. Open Windows PowerShell
 1. Clone or download [`EVi_FrontPanel_GUI.py`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/Scripts/EVi_FrontPanel_GUI.py) from my project repo (it's located in the [*Scripts*](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/Scripts) folder) and place it somewhere convenient on your device.
 2. Navigate to the local folder which contains `EVi_FrontPanel_GUI.py`.
-2. Shift + Right Click on the folder, click 'Open Powershell window here'
+3. Shift + Right Click on the folder, click 'Open Powershell window here'
 
 > Any terminal application will work, Powershell is not uniquely necessary.
 
