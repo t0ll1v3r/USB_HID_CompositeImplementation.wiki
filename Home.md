@@ -84,7 +84,7 @@ The device uses the following USB descriptor configuration ([`conf_usb.h`](https
 ## Usage & Testing
 
 #### Connecting the Device
-Plugging the device into a host PC will enumerate it as a composite HID device, automatically recognized by operating systems as a keyboard and joystick. LED functionality is accessible through the provided GUI application, as well as with custom scripts or terminal commands. Visit the [Usage Guide](wiki/Usage) for more information on usage and testing.
+Plugging the device into a host PC will enumerate it as a composite HID device, automatically recognized by operating systems as a keyboard and joystick. LED functionality is accessible through the provided GUI application, as well as with custom scripts or terminal commands. Visit the [Usage Guide](Useage) for more information on usage and testing.
 
 #### Testing and Diagnostics
 - **Hardware Test Mode**: Toggled via a hardware switch. When active, the HID devices will directly interface with the LEDs.
