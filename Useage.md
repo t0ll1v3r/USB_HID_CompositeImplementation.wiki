@@ -54,7 +54,7 @@ py EVi_FrontPanel_GUI.py
 The [`EVi_FrontPanel_GUI`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/Scripts/EVi_FrontPanel_GUI.py) python script is the primary testing script for this device. It allows for testing and verification of all hardware peripherals present on the EVi front-panel. To run, repeat step 4 from the **Installation & Setup** section
 
 > Both Python and the *hidapi* extension are required, so repeat steps 1 and 3 if necessary.  
-Make sure to confirm your terminal’s current directory includes [`EVi_FrontPanel_GUI.py`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/Scripts/EVi_FrontPanel_GUI.py).
+Make sure to confirm your terminal’s current directory includes `EVi_FrontPanel_GUI.py`.
 
 
 - The script auto-detects the LED, keypad, and joystick interfaces
