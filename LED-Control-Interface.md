@@ -10,34 +10,51 @@ The **LED Control Interface** is one of three USB HID sub-devices within the EVi
 
 ---
 
-## LED Hardware Configuration
+## Hardware Ports
 
 The EVi FrontPanel utilizes eight front-panel LEDs, one status LED, and one power LED. The LEDs are driven through dedicated GPIO pins configured as active-low outputs.
 
-- **Front-panel LEDs (LED1–LED8)**: PORTA (bits 0–7).
-- **Status LED**: PORTB (bit 6).
+- Port A, Pins 0-7 *(LED1-LED8)*
+- Port B, Pin 6 *(Status LED)*
 
 ---
 
-## HID Output Report Format
+## HID Report Format
 
-The LED Control Interface uses a two-byte HID output report format:
+### IN Report
+
+The LED Control Interface generates a custom 7-byte HID *IN* report:
+
+```
+Byte 0: LED bitmap
+Byte 1: LED bitmap
+Byte 2: Keypad bitmap
+Byte 3: Keypad bitmap
+Byte 4: Joystick bitmap
+Byte 5: Joystick bitmap
+Byte 6: Joystick bitmap
+```
+
+### OUT Report
+
+The LED Control Interface reads a two-byte HID *OUT* report format:
 
 ```
 Byte 0: LED Control Mask (Each bit controls LED1–LED8 states)
 Byte 1: Special Command Code
 ```
 
-### Special Command Codes
-
-- `0x42`: STOP Activity (halts the idle LED sequence)
-- `0x45`: START Activity (begins the idle LED sequence)
-- `0x48`: STATUS ON (activates the status LED)
-- `0x51`: STATUS OFF (deactivates the status LED)
-
 ---
 
 ## Functional Description & Logic
+
+The LED Control Interface logic is primarily executed in the following functions:
+
+- `led_setState`: immediately updates all LEDs to match the desired LED mask.
+- `led_getMap`: returns the current LED bitmask for packaging into the HID IN report.
+- `led_usbTask`: constructs and sends the 7-byte IN report containing the LED, keypad, and joystick states
+- `led_command`: reads the HID OUT report from the host and handles both LED bitmask control and special command codes.
+> *The LED interface listens for 2-byte HID OUT reports. Byte 0 contains the LED bitmask, while Byte 1 contains an optional control code. If a valid command code is received (START, STOP, STATUS ON/OFF), it overrides the direct LED control (Byte 0).*
 
 #### Initialization Flow
 
@@ -45,14 +62,6 @@ Byte 1: Special Command Code
 2. `udi_hid_led_enable()` initializes the HID state machine.
 3. The firmware continuously outputs bitmaps of of the current LED, keypad, and joystick states via HID IN reports.
 4. The firmware routinely polls for direct commands from the host device via HID OUT reports and responds accordingly.
-
-The LED interface logic is executed in the following functions:
-
-- `led_setState`: immediately updates all LEDs to match the desired bitmap.
-- `led_getMap`: returns the current LED bitmask for packaging into the HID IN report.
-- `led_usbTask`: constructs and sends the 7-byte IN report containing the LED, keypad, and joystick states
-- `led_command`: reads the HID OUT report from the host and handles both LED bitmask control and special command codes.
-> *The LED interface listens for 2-byte HID OUT reports. Byte 0 contains the LED bitmask, while Byte 1 contains an optional control code. If a valid command code is received (START, STOP, STATUS ON/OFF), it overrides the direct LED control (Byte 0).*
 
 ### Sending & Receiving Reports
 
@@ -70,7 +79,7 @@ void udi_hid_led_send_report_out(uint8_t *data);
 
 ## USB Descriptor Configuration
 
-Defined in `conf_usb.h` as part of the composite HID descriptor:
+Defined in [`conf_usb.h`](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/CompositeImplementation/src/config/conf_usb.h) as part of the composite HID descriptor:
 
 ```c
 #define UDI_HID_LED_ENABLE_EXT() main_led_enable()
