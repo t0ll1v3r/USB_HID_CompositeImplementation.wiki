@@ -111,7 +111,7 @@ Make sure your current working directory contains the script you’re trying to 
 Note that the *hidapi* extension package is required for each script.
 
 
-#### [hid_composite_monitor](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/Scripts/hid_composite_monitory.py):
+#### [hid_composite_monitor](https://github.com/t0ll1v3r/USB_HID_CompositeImplementation/tree/master/Scripts/hid_composite_monitor.py):
 In the terminal with the device plugged in, enter: 
 ```powershell
 py hid_composite_monitor.py
