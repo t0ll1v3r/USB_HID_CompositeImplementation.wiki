@@ -8,7 +8,7 @@ Welcome to the documentation wiki for the **UniWest EVi FrontPanel Project**, a 
 
 The EVi FrontPanel project is a custom USB Human Interface Device (HID) solution developed for the UniWest EVi system. Built using the Microchip ATxmega256A3U microcontroller, this device serves multiple roles, including user input (via joystick and keypad) and visual feedback through LEDs.  
 
-For a walkthrough on getting started with the front panel and using the GUI, visit the [**Usage Guide**](wiki/Useage).
+For a walkthrough on getting started with the front panel and using the GUI, visit the [**Usage Guide**](Useage).
 
 ---
 
