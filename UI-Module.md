@@ -71,7 +71,8 @@ Constructs a 7-byte IN report for the host GUI, encoding LED, keypad, and joysti
   </tbody>
 </table>
 
-> *"VbtnX" and "HbtnX" refer to the 12 discrete buttons on each joystick slider.*
+>**VbtnX** and **HbtnX** refer to the 12 discrete buttons on each joystick slider.  
+If a cell is empty, it means the bit is unused.
 
 
 ### Keyboard Processing
