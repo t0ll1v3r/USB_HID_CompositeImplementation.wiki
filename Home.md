@@ -79,6 +79,9 @@ The device uses the following USB descriptor configuration ([`conf_usb.h`](https
 | Joystick | 1 | 2 | 0x82 | 2 | N/A | N/A | N/A |
 | LED | 2 | 4 | 0x84 | 7 | 3 | 0x03 | 2 |
 
+> IN endpoints have bit 7 set (EP Number | 0x80 = EP Address)  
+OUT endpoints have bit 7 clear (EP Number | 0x00 = EP Address)
+
 ---
 
 ## Usage & Testing
